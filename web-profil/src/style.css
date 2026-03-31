@@ -1,0 +1,224 @@
+@import url('[https://fonts.googleapis.com/css2?family=VT323&display=swap](https://fonts.googleapis.com/css2?family=VT323&display=swap)');
+
+/* Variabel Tema Warna Retro / Arcade Terminal */
+:root {
+    --bg-dark: #050505;          /* Hitam pekat CRT */
+    --neon-green: #39ff14;       /* Hijau Neon ala Terminal */
+    --amber: #ffb000;            /* Kuning Amber retro */
+    --broken-white: #f0f0f0;     /* Putih kusam */
+    --dos-blue: #0000aa;         /* Biru program DOS jadul */
+    --cyan: #00aaaa;             /* Cyan untuk highlight */
+}
+
+/* Pengaturan Global & Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--neon-green);
+    font-family: 'VT323', monospace;
+    font-size: 1.4rem;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    /* Efek halus garis scanline monitor CRT */
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 0, 0.05) 2px,
+        rgba(0, 255, 0, 0.05) 4px
+    );
+}
+
+/* Blok Teks Selection (Saat di-blok oleh kursor) */
+::selection {
+    background: var(--neon-green);
+    color: var(--bg-dark);
+}
+
+/* =========================================
+   NAVIGASI (Gaya Menu Bar Program Jadul)
+   ========================================= */
+nav {
+    background-color: var(--dos-blue);
+    color: var(--broken-white);
+    display: flex;
+    padding: 8px 20px;
+    border-bottom: 4px solid var(--broken-white);
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 0px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: var(--broken-white);
+    text-decoration: none;
+    padding: 5px 15px;
+    margin-right: 10px;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    background-color: var(--cyan);
+    color: var(--bg-dark);
+}
+
+/* =========================================
+   LAYOUT SECTION DASAR
+   ========================================= */
+section {
+    padding: 4rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    border-bottom: 2px dashed var(--neon-green);
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+h1, h2, h3 {
+    color: var(--amber);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   HERO SECTION & ANIMASI BERKEDIP
+   ========================================= */
+#hero {
+    text-align: left;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+}
+
+#hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    color: var(--neon-green);
+}
+
+#hero h2 {
+    font-size: 2rem;
+    color: var(--broken-white);
+}
+
+/* Animasi Berkedip (Blink) untuk efek terminal */
+.blink {
+    animation: blinker 1s step-end infinite;
+}
+
+@keyframes blinker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Kursor Terminal */
+.cursor {
+    display: inline-block;
+    width: 15px;
+    height: 1.1em;
+    background-color: var(--neon-green);
+    vertical-align: text-bottom;
+    animation: blinker 1s step-end infinite;
+    margin-left: 5px;
+}
+
+/* =========================================
+   KARTU PROYEK (Chunky 8-bit Border)
+   ========================================= */
+.project-card {
+    background-color: var(--bg-dark);
+    border: 4px solid var(--neon-green);
+    padding: 20px;
+    margin-bottom: 30px;
+    /* Efek drop shadow tajam ala 8-bit */
+    box-shadow: 8px 8px 0px var(--amber);
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    color: var(--neon-green);
+}
+
+.project-card h3 {
+    margin-top: 0;
+    color: var(--broken-white);
+    border-bottom: 2px solid var(--neon-green);
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+/* Efek Inverse (Tukar warna) & Neon saat Hover */
+.project-card:hover {
+    background-color: var(--neon-green);
+    color: var(--bg-dark);
+    border-color: var(--broken-white);
+    box-shadow: 0px 0px 20px var(--neon-green); /* Glowing efek neon */
+    transform: translate(-4px, -4px); /* Efek terangkat */
+}
+
+.project-card:hover h3 {
+    color: var(--bg-dark);
+    border-bottom: 2px solid var(--bg-dark);
+}
+
+/* =========================================
+   TOMBOL (Retro Button)
+   ========================================= */
+.btn {
+    display: inline-block;
+    background-color: var(--bg-dark);
+    color: var(--amber);
+    font-family: 'VT323', monospace;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 3px solid var(--amber);
+    box-shadow: 4px 4px 0px var(--neon-green);
+    cursor: pointer;
+    transition: all 0.1s steps(2);
+    margin-top: 15px;
+}
+
+.btn:hover {
+    background-color: var(--amber);
+    color: var(--bg-dark);
+    box-shadow: 4px 4px 0px var(--broken-white);
+}
+
+.btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px transparent;
+}
+
+/* =========================================
+   SKILLS CONTAINER
+   ========================================= */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.skill-badge {
+    background-color: var(--dos-blue);
+    color: var(--broken-white);
+    padding: 5px 15px;
+    border: 2px solid var(--broken-white);
+    box-shadow: 2px 2px 0px var(--neon-green);
+    text-transform: uppercase;
+}
+
+/* Penyesuaian responsif untuk layar kecil */
+@media (max-width: 600px) {
+    #hero h1 { font-size: 2.5rem; }
+    .project-card { box-shadow: 4px 4px 0px var(--amber); }
+}
